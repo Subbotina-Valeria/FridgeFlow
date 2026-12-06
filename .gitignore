@@ -1,0 +1,23 @@
+# .NET build outputs
+**/[Bb]in/
+**/[Oo]bj/
+**/TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+.vscode/
+*.log
+*.tmp
+*.bak
+# Local application data and images (not source assets)
+**/Data/*.json
+**/ProductImages/
+**/RecipeImages/
+*.pfx
+.env
+.env.*
+.DS_Store
+Thumbs.db

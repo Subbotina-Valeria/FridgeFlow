@@ -1,0 +1,70 @@
+<Window x:Class="FridgeFlow.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FridgeFlow — Smart Food &amp; Kitchen Manager" Height="900" Width="1500"
+        MinHeight="720" MinWidth="1120" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="270"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" BorderBrush="#E5EADF" BorderThickness="0,0,1,0" Padding="18" ClipToBounds="True">
+            <Grid>
+                <Image Source="/Assets/sidebar-bg.png" Stretch="Fill" Opacity="0.72"/>
+                <Border Background="#DFFFFFFF"/>
+                <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top" Margin="4,8,4,22">
+                    <Border Width="58" Height="58" CornerRadius="18" Background="#E7F0DE" HorizontalAlignment="Left" Margin="0,0,0,12">
+                        <TextBlock Text="❧" Foreground="#245B38" FontSize="42" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock FontSize="27" FontWeight="Bold"><Run Text="Fridge"/><Run Text="Flow" Foreground="#245B38"/></TextBlock>
+                    <TextBlock Text="SMART FOOD &amp; KITCHEN MANAGER" FontSize="9" Foreground="#758276" Margin="0,4,0,14"/>
+                    <Border Height="2" Background="#A5CC85" Width="210" HorizontalAlignment="Left"/>
+                    <TextBlock Text="Меньше отходов. Больше порядка. Умнее покупки." TextWrapping="Wrap" Foreground="#758276" FontSize="12" Margin="0,14,0,0"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Button Style="{StaticResource NavButton}" Click="Exit_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⇥" FontSize="20" Width="34"/><TextBlock Text="Выход" VerticalAlignment="Center"/></StackPanel></Button>
+                    <TextBlock Text="FridgeFlow  v1.0.0" Foreground="#628574" FontSize="11" Margin="12,18,0,4"/>
+                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="NavigationPanel">
+                        <Button Tag="Главная" Style="{StaticResource NavButton}" Click="Nav_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⌂" FontSize="22" Width="36"/><TextBlock Text="Главная панель" VerticalAlignment="Center"/></StackPanel></Button>
+                        <Button Tag="Мои продукты" Style="{StaticResource NavButton}" Click="Nav_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="▣" FontSize="20" Width="36"/><TextBlock Text="Мои продукты" VerticalAlignment="Center"/></StackPanel></Button>
+                        <Button Tag="Сроки годности" Style="{StaticResource NavButton}" Click="Nav_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="◷" FontSize="21" Width="36"/><TextBlock Text="Сроки годности" VerticalAlignment="Center"/></StackPanel></Button>
+                        <Button Tag="База рецептов" Style="{StaticResource NavButton}" Click="Nav_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="▤" FontSize="20" Width="36"/><TextBlock Text="База рецептов" VerticalAlignment="Center"/></StackPanel></Button>
+                        <Button Tag="Мои рецепты" Style="{StaticResource NavButton}" Click="Nav_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="✎" FontSize="20" Width="36"/><TextBlock Text="Мои рецепты" VerticalAlignment="Center"/></StackPanel></Button>
+                        <Button Tag="Списки покупок" Style="{StaticResource NavButton}" Click="Nav_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="☷" FontSize="20" Width="36"/><TextBlock Text="Списки покупок" VerticalAlignment="Center"/></StackPanel></Button>
+                        <Button Tag="История действий" Style="{StaticResource NavButton}" Click="Nav_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⟲" FontSize="22" Width="36"/><TextBlock Text="История действий" VerticalAlignment="Center"/></StackPanel></Button>
+                        <Button Tag="Настройки" Style="{StaticResource NavButton}" Click="Nav_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="⚙" FontSize="20" Width="36"/><TextBlock Text="Настройки" VerticalAlignment="Center"/></StackPanel></Button>
+                    </StackPanel>
+                </ScrollViewer>
+                </DockPanel>
+            </Grid>
+        </Border>
+        <Grid Grid.Column="1" Margin="22">
+            <Grid.RowDefinitions><RowDefinition Height="180"/><RowDefinition Height="*"/><RowDefinition Height="30"/></Grid.RowDefinitions>
+            <Border Grid.Row="0" CornerRadius="18" BorderBrush="#E5EADF" BorderThickness="1" ClipToBounds="True">
+                <Grid>
+                    <Image Source="/Assets/header-bg.png" Stretch="Fill" Opacity="0.88"/>
+                    <Border Background="#70F8F8F0"/>
+                    <Grid Margin="28">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="FridgeFlow" FontSize="13" Foreground="#245B38" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="PageTitle" Text="Добро пожаловать в FridgeFlow!" FontSize="29" FontWeight="Bold" Foreground="#25352B" Margin="0,8,0,4"/>
+                            <TextBlock x:Name="PageSubtitle" Text="Ваш надёжный помощник на кухне ♡" FontSize="16" Foreground="#52634F"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="#EFFFFFFF" BorderBrush="#D5E2DA" BorderThickness="1" CornerRadius="14" Padding="16" VerticalAlignment="Top">
+                            <StackPanel><TextBlock x:Name="DateText" FontSize="14" Foreground="#25352B"/><TextBlock x:Name="TimeText" FontSize="18" FontWeight="SemiBold" Foreground="#245B38" Margin="0,6,0,0"/></StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,18,0,10">
+                <ContentControl x:Name="PageHost"/>
+            </ScrollViewer>
+            <DockPanel Grid.Row="2" LastChildFill="True">
+                <TextBlock Text="❧  FridgeFlow  v1.0.0  |  Готовьте с умом!" Foreground="#758276" FontSize="11" VerticalAlignment="Center"/>
+                <TextBlock Text="Данные хранятся локально на вашем компьютере" Foreground="#758276" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</Window>

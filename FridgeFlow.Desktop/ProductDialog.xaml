@@ -1,0 +1,43 @@
+<Window x:Class="FridgeFlow.ProductDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить продукт" Width="620" Height="820" MinHeight="680"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}" FontFamily="Segoe UI"
+        WindowStyle="SingleBorderWindow">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{DynamicResource PanelBrush}" Padding="26,22" BorderBrush="{DynamicResource MutedBrush}" BorderThickness="0,0,0,1">
+            <StackPanel>
+                <TextBlock x:Name="ModeLabel" Text="НОВАЯ ПОЗИЦИЯ" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GreenBrush}"/>
+                <TextBlock x:Name="HeaderTitle" Text="Добавить продукт" FontSize="27" FontWeight="Bold" Margin="0,5,0,3"/>
+                <TextBlock Text="Заполните информацию, чтобы следить за запасами и сроками годности." Foreground="{DynamicResource MutedBrush}" FontSize="12" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="26,20,26,18">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Margin="0,0,0,15"><TextBlock Text="Название продукта" Style="{x:Null}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" Margin="0,0,0,7"/><TextBox x:Name="NameBox" Height="42"/></StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,15"><TextBlock Text="Категория" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" Margin="0,0,0,7"/><ComboBox x:Name="CategoryBox"/></StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,15"><TextBlock Text="Количество" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" Margin="0,0,0,7"/><TextBox x:Name="QuantityBox" Text="1" Height="42"/></StackPanel>
+                <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,15"><TextBlock Text="Единица измерения" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" Margin="0,0,0,7"/><ComboBox x:Name="UnitBox"/></StackPanel>
+                <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,15"><TextBlock Text="Цена за единицу, ₽" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" Margin="0,0,0,7"/><TextBox x:Name="PriceBox" Text="0" Height="42"/></StackPanel>
+                <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,0,15"><TextBlock Text="Дата покупки" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" Margin="0,0,0,7"/><DatePicker x:Name="PurchaseDateBox"/></StackPanel>
+                <StackPanel Grid.Row="3" Grid.Column="2" Margin="0,0,0,15"><TextBlock Text="Годен до" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" Margin="0,0,0,7"/><DatePicker x:Name="ExpiryDateBox"/></StackPanel>
+                <StackPanel Grid.Row="4" Grid.ColumnSpan="3" Margin="0,0,0,15"><TextBlock Text="Место хранения" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" Margin="0,0,0,7"/><ComboBox x:Name="LocationBox"/></StackPanel>
+                <StackPanel Grid.Row="5" Grid.ColumnSpan="3" Margin="0,0,0,5"><TextBlock Text="Описание (необязательно)" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" Margin="0,0,0,7"/><TextBox x:Name="DescriptionBox" Height="90" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top"/></StackPanel>
+                <StackPanel Grid.Row="6" Grid.ColumnSpan="3" Margin="0,8,0,0"><TextBlock Text="Иконка (эмодзи)" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold" Margin="0,0,0,7"/><WrapPanel VerticalAlignment="Center"><Border Width="56" Height="56" CornerRadius="10" Background="#E7F0DE" ClipToBounds="True" VerticalAlignment="Center" Margin="0,0,10,0"><Grid><TextBlock x:Name="IconPreview" Text="🥑" FontSize="28" HorizontalAlignment="Center" VerticalAlignment="Center"/><Image x:Name="ImagePreview" Width="56" Height="56" Stretch="UniformToFill"/></Grid></Border><ComboBox x:Name="IconBox" Width="125" Height="40" VerticalAlignment="Center" SelectionChanged="IconBox_SelectionChanged"/><Button x:Name="ChooseImageButton" Content="Выбрать фото…" Margin="10,0,6,0" Padding="12,6" Click="ChooseImage_Click" VerticalAlignment="Center"/><Button Content="Убрать фото" Padding="12,6" Click="RemoveImage_Click" VerticalAlignment="Center"/></WrapPanel><TextBlock x:Name="ImageStatus" Foreground="{DynamicResource MutedBrush}" FontSize="11" Margin="0,5,0,0"/></StackPanel>
+                <Border Grid.Row="7" Grid.ColumnSpan="3" Background="{DynamicResource PanelBrush}" CornerRadius="10" Padding="12" Margin="0,12,0,0"><TextBlock Text="Подсказка: срок годности не может быть раньше даты покупки." Foreground="{DynamicResource MutedBrush}" FontSize="12" TextWrapping="Wrap"/></Border>
+            </Grid>
+        </ScrollViewer>
+        <Border Grid.Row="2" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource MutedBrush}" BorderThickness="0,1,0,0" Padding="24,16">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Отмена" Width="110" Height="40" Margin="0,0,10,0" Click="Cancel_Click" Background="{DynamicResource PanelLightBrush}" Foreground="{DynamicResource TextBrush}" BorderBrush="{DynamicResource MutedBrush}"/>
+                <Button x:Name="SaveButton" Content="Добавить продукт" Width="165" Height="40" Click="Save_Click" Background="#C7E8B4" Foreground="#245B38" BorderThickness="0" FontWeight="SemiBold"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,22 @@
+<Window x:Class="FridgeFlow.RecipeDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Рецепт" Width="650" Height="760" MinHeight="600" WindowStartupLocation="CenterOwner" Background="#F8F8F0" Foreground="#25352B" FontFamily="Segoe UI">
+    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Border Background="#FFFFFF" Padding="26,22" BorderBrush="#E5EADF" BorderThickness="0,0,0,1"><StackPanel><Image x:Name="RecipeImage" Height="150" Stretch="UniformToFill" Margin="0,0,0,14" Visibility="Collapsed"/>
+            <TextBlock Text="РЕЦЕПТ ИЗ ВАШЕЙ КУХНИ" Foreground="#245B38" FontSize="11" FontWeight="SemiBold"/>
+            <TextBlock x:Name="RecipeTitle" FontSize="26" FontWeight="Bold" TextWrapping="Wrap" Margin="0,6,0,8"/>
+            <StackPanel Orientation="Horizontal"><Border Background="#E7F0DE" CornerRadius="8" Padding="10,5" Margin="0,0,8,0"><TextBlock x:Name="TimeLabel" Foreground="#25352B"/></Border><Border Background="#E7F0DE" CornerRadius="8" Padding="10,5"><TextBlock x:Name="MatchLabel" Foreground="#25352B"/></Border></StackPanel>
+        </StackPanel></Border>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><StackPanel Margin="26,20">
+            <TextBlock Text="О блюде" Foreground="#245B38" FontSize="15" FontWeight="SemiBold"/><TextBlock x:Name="DescriptionText" Foreground="#758276" TextWrapping="Wrap" Margin="0,7,0,20"/>
+            <TextBlock Text="Ингредиенты" Foreground="#245B38" FontSize="15" FontWeight="SemiBold"/><ItemsControl x:Name="IngredientsList" Margin="0,8,0,20"/>
+            <TextBlock Text="Приготовление" Foreground="#245B38" FontSize="15" FontWeight="SemiBold"/><ItemsControl x:Name="StepsList" Margin="0,8,0,14"/>
+        </StackPanel></ScrollViewer>
+        <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#E5EADF" BorderThickness="0,1,0,0" Padding="22,16">
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Text="Приготовить блюдо и списать ингредиенты?" Foreground="#758276" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
+                <Button Grid.Column="1" Content="Закрыть" Width="95" Height="40" Margin="0,0,8,0" Click="Cancel_Click" Background="#E7F0DE" Foreground="#245B38" BorderBrush="#E5EADF"/>
+                <Button Grid.Column="2" Content="Приготовить" Width="130" Height="40" Click="Cook_Click" Background="#A5CC85" Foreground="#245B38" BorderThickness="0" FontWeight="SemiBold"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
