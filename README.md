@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="docs/banner.png" alt="FridgeFlow — food inventory and recipe assistant, with a real application screenshot" width="100%" />
-</p>
+![FridgeFlow](./docs/banner.png?v=2)
 
 # FridgeFlow
 
