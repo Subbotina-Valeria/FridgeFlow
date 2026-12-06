@@ -1,4 +1,4 @@
-![FridgeFlow](./docs/banner.png?v=2)
+![FridgeFlow](./docs/banner-v2.png)
 
 # FridgeFlow
 
